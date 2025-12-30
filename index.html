@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For My Lovely Friend ❤️ Romantic Hearts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-pink: #ff2d75;
+            --secondary-pink: #ff66a3;
+            --light-pink: #ffb6d9;
+            --dark-bg: #0a0014;
+            --purple: #c86bfa;
+            --gold: #ffd166;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a0033 50%, #330033 100%);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Header */
+        .romantic-header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .title-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, var(--primary-pink), var(--purple), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 50px rgba(255, 45, 117, 0.3);
+            margin-bottom: 15px;
+            font-family: 'Brush Script MT', cursive;
+            letter-spacing: 2px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-pink);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        /* Heart Scene */
+        .heart-scene-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 60px auto;
+            perspective: 1000px;
+        }
+        
+        @media (max-width: 768px) {
+            .heart-scene-container {
+                height: 400px;
+                margin: 40px auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .heart-scene-container {
+                height: 300px;
+                margin: 30px auto;
+            }
+        }
+        
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Emoji Display */
+        .emoji-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100px;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0;
+            animation: emojiFloat 3s ease-out forwards;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        @media (max-width: 768px) {
+            .emoji {
+                font-size: 3rem;
+            }
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .romantic-btn {
+            background: linear-gradient(45deg, var(--primary-pink), var(--purple));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 25px rgba(255, 45, 117, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .romantic-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 45, 117, 0.6);
+        }
+        
+        .romantic-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .romantic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .romantic-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Romantic Images Grid */
+        .romantic-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .image-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(255, 45, 117, 0.3);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover .image-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Love Story */
+        .love-story {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 60px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .story-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        .story-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--light-pink);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+        }
+        
+        /* Message Box */
+        .personal-message {
+            background: linear-gradient(135deg, rgba(255,45,117,0.1), rgba(200,107,250,0.1));
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 45, 117, 0.3);
+        }
+        
+        .message-title {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--white);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Floating Elements */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatUp 15s linear infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+        
+        /* Footer */
+        .romantic-footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-pink);
+        }
+        
+        .footer-heart {
+            font-size: 2rem;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        /* Animations */
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 30px rgba(255, 45, 117, 0.3),
+                           0 0 60px rgba(255, 45, 117, 0.2);
+            }
+            100% {
+                text-shadow: 0 0 50px rgba(255, 45, 117, 0.5),
+                           0 0 80px rgba(200, 107, 250, 0.3);
+            }
+        }
+        
+        @keyframes emojiFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.5) rotate(-10deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(0) scale(1.2) rotate(0deg);
+            }
+            40% {
+                opacity: 1;
+                transform: translateY(-20px) scale(1) rotate(5deg);
+            }
+            80% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1) rotate(10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(0.5) rotate(15deg);
+            }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.8rem;
+            }
+            
+            .story-title, .message-title {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .romantic-images {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .image-card {
+                height: 250px;
+            }
+            
+            .love-story, .personal-message {
+                padding: 30px 20px;
+            }
+            
+            .story-content, .message-text {
+                font-size: 1.1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .romantic-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .romantic-header {
+                padding: 20px 10px;
+            }
+            
+            .heart-scene-container {
+                height: 250px;
+            }
+            
+            .emoji {
+                font-size: 2.5rem;
+            }
+            
+            .romantic-images {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .image-card {
+                height: 220px;
+            }
+            
+            .story-title, .message-title {
+                font-size: 2rem;
+            }
+            
+            .romantic-btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Mobile Touch Optimizations */
+        @media (hover: none) {
+            .image-card:hover {
+                transform: none;
+            }
+            
+            .image-card:hover img {
+                transform: none;
+            }
+            
+            .image-overlay {
+                transform: translateY(0);
+                background: rgba(0,0,0,0.7);
+            }
+            
+            .romantic-btn:hover {
+                transform: none;
+            }
+            
+            .romantic-btn:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .loader-heart {
+            font-size: 4rem;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        .loader-text {
+            color: var(--light-pink);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-heart">❤️</div>
+            <div class="loader-text">Loading Romantic Magic...</div>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="romantic-header">
+            <div class="title-wrapper">
+                <h1>For My Dearest Friend ❤️</h1>
+            </div>
+            <p class="subtitle">A magical journey of two hearts finding each other through kisses, moments, and eternal hugs</p>
+        </header>
+        
+        <!-- Heart Scene -->
+        <div class="heart-scene-container">
+            <canvas id="heartCanvas"></canvas>
+            <div class="emoji-display" id="emojiDisplay"></div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button class="romantic-btn" id="startBtn">
+                <i class="fas fa-play-circle"></i>
+                <span>Start Love Story</span>
+            </button>
+            <button class="romantic-btn" id="replayBtn">
+                <i class="fas fa-redo-alt"></i>
+                <span>Replay Magic</span>
+            </button>
+            <button class="romantic-btn" id="heartsBtn">
+                <i class="fas fa-heart"></i>
+                <span>More Hearts</span>
+            </button>
+        </div>
+        
+        <!-- Romantic Images -->
+      <div class="romantic-images">
+    <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Romantic sunset">
+        <div class="image-overlay">
+            <h3>Beautiful Moments</h3>
+            <p>Like a sunset that never ends</p>
+        </div>
+    </div>
+  
+</div>
+        
+        <!-- Love Story -->
+        <section class="love-story">
+            <h2 class="story-title">Our Heart's Journey</h2>
+            <div class="story-content">
+                <p>Once upon a time, there were two hearts living in separate worlds. Each beat with its own rhythm, its own dreams, and its own loneliness.</p>
+                <p>One day, a magical connection sparked between them. They began to exchange whispers of affection, sending kisses across the distance that separated them.</p>
+                <p>Like all great love stories, there were moments of sadness when the distance felt too great, and the connection seemed to fade.</p>
+                <p>But true connection never dies. With renewed hope, the hearts reached out to each other, bridging the gap with understanding and compassion.</p>
+                <p>And finally, in a moment of pure magic, they found their way to each other's embrace—a hug that spoke of all the kisses, all the sadness, and all the love that brought them together.</p>
+            </div>
+        </section>
+        
+        <!-- Personal Message -->
+        <section class="personal-message">
+            <h2 class="message-title">To My Beautiful Friend</h2>
+            <div class="message-text">
+                <p>My dearest friend, just like these two magical hearts, our friendship has its own beautiful story. Through laughter and tears, through distance and closeness, our connection remains strong.</p>
+                <p>You are the sparkle in my darkest days, the warmth in my coldest moments, and the joy in my quietest thoughts. No matter where life takes us, know that my heart is always connected to yours.</p>
+                <p>Thank you for being you, for sharing your light, and for making my world more beautiful simply by being in it. This animation is just a small token of how much you mean to me.</p>
+                <p>Forever your friend, forever connected. ❤️</p>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="romantic-footer">
+            <div class="footer-heart">❤️</div>
+            <p>Created with love for a special friend</p>
+            <p>Every heartbeat tells our story</p>
+        </footer>
+    </div>
+    
+    <!-- Floating Elements Container -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Background Canvas -->
+    <canvas id="bgCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+    
+    <script>
+        // Wait for page to load
+        window.addEventListener('load', function() {
+            // Hide loader after 1.5 seconds
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 1500);
+            
+            // Initialize the animation
+            initRomanticHearts();
+        });
+        
+        function initRomanticHearts() {
+            // Get canvas elements
+            const bgCanvas = document.getElementById('bgCanvas');
+            const bgCtx = bgCanvas.getContext('2d');
+            const heartCanvas = document.getElementById('heartCanvas');
+            const ctx = heartCanvas.getContext('2d');
+            
+            // Get DOM elements
+            const emojiDisplay = document.getElementById('emojiDisplay');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const startBtn = document.getElementById('startBtn');
+            const replayBtn = document.getElementById('replayBtn');
+            const heartsBtn = document.getElementById('heartsBtn');
+            
+            // Canvas resize function
+            function resizeCanvases() {
+                bgCanvas.width = heartCanvas.width = window.innerWidth;
+                bgCanvas.height = heartCanvas.height = window.innerHeight;
+                
+                // Set heart canvas size based on container
+                const sceneContainer = document.querySelector('.heart-scene-container');
+                heartCanvas.width = sceneContainer.clientWidth;
+                heartCanvas.height = sceneContainer.clientHeight;
+            }
+            
+            resizeCanvases();
+            window.addEventListener('resize', resizeCanvases);
+            
+            // Animation variables
+            let t = 0;
+            let animationPhase = 0; // 0: idle, 1: kiss, 2: sad, 3: hug
+            let animationTime = 0;
+            let heartDistance = 180;
+            let heartsMoving = false;
+            let magicalLineActive = true;
+            let magicalLineWidth = 4;
+            
+            // Heart colors
+            let heart1Color = {h: 330, s: 100, l: 70}; // Pink
+            let heart2Color = {h: 280, s: 100, l: 70}; // Purple
+            
+            // Background particles
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                
+                reset() {
+                    this.x = Math.random() * bgCanvas.width;
+                    this.y = Math.random() * bgCanvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 0.3 - 0.15;
+                    this.speedY = Math.random() * 0.3 - 0.15;
+                    this.color = `hsla(${Math.random() * 60 + 300}, 70%, 60%, ${Math.random() * 0.4 + 0.1})`;
+                    this.twinkle = Math.random() * 0.05;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    // Bounce off edges
+                    if (this.x > bgCanvas.width || this.x < 0) this.speedX *= -1;
+                    if (this.y > bgCanvas.height || this.y < 0) this.speedY *= -1;
+                    
+                    // Twinkle effect
+                    this.size += this.twinkle;
+                    if (this.size > 4 || this.size < 1) this.twinkle *= -1;
+                }
+                
+                draw() {
+                    bgCtx.fillStyle = this.color;
+                    bgCtx.beginPath();
+                    bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+            }
+            
+            // Initialize background particles
+            const bgParticles = [];
+            for (let i = 0; i < 100; i++) {
+                bgParticles.push(new Particle());
+            }
+            
+            // Create floating hearts in background
+            function createFloatingHearts(count = 10) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'floating-heart';
+                        heart.innerHTML = '❤️';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                        heart.style.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                        heart.style.animationDelay = Math.random() * 10 + 's';
+                        heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                        floatingHearts.appendChild(heart);
+                        
+                        // Remove after animation
+                        setTimeout(() => {
+                            if (heart.parentNode) heart.parentNode.removeChild(heart);
+                        }, 25000);
+                    }, i * 300);
+                }
+            }
+            
+            // Create sparkle effects
+            function createSparkles(x, y, count = 20) {
+                for (let i = 0; i < count; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = x + 'px';
+                    sparkle.style.top = y + 'px';
+                    sparkle.style.width = sparkle.style.height = (Math.random() * 4 + 2) + 'px';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(sparkle);
+                    
+                    // Animate sparkle
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 2000);
+                }
+            }
+            
+            // Draw a beautiful heart
+            function drawHeart(x, y, size, color, glow, rotation = 0) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                
+                // Create heart gradient
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.8);
+                gradient.addColorStop(0, `hsla(${color.h}, ${color.s}%, ${color.l}%, 0.9)`);
+                gradient.addColorStop(0.7, `hsla(${color.h}, ${color.s}%, ${color.l}%, 0.5)`);
+                gradient.addColorStop(1, `hsla(${color.h}, ${color.s}%, ${color.l}%, 0.1)`);
+                
+                // Draw main heart shape
+                ctx.beginPath();
+                ctx.moveTo(0, -0.75 * size);
+                
+                // Create beautiful heart curves
+                ctx.bezierCurveTo(
+                    -0.9 * size, -1.5 * size,
+                    -2.5 * size, -0.5 * size,
+                    0, 1.5 * size
+                );
+                ctx.bezierCurveTo(
+                    2.5 * size, -0.5 * size,
+                    0.9 * size, -1.5 * size,
+                    0, -0.75 * size
+                );
+                
+                ctx.closePath();
+                
+                // Add glow
+                ctx.shadowColor = `hsla(${color.h}, ${color.s}%, ${color.l}%, 0.8)`;
+                ctx.shadowBlur = 30;
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                
+                // Add inner highlight
+                ctx.beginPath();
+                ctx.moveTo(0, -0.5 * size);
+                ctx.bezierCurveTo(
+                    -0.5 * size, -1 * size,
+                    -1.5 * size, -0.3 * size,
+                    0, 1 * size
+                );
+                ctx.bezierCurveTo(
+                    1.5 * size, -0.3 * size,
+                    0.5 * size, -1 * size,
+                    0, -0.5 * size
+                );
+                
+                ctx.closePath();
+                
+                ctx.shadowBlur = 15;
+                ctx.fillStyle = `hsla(${color.h}, ${color.s}%, ${color.l + 20}%, 0.3)`;
+                ctx.fill();
+                
+                ctx.restore();
+            }
+            
+            // Show animated emoji
+            function showEmoji(emoji, className, xOffset = 0) {
+                const emojiEl = document.createElement('div');
+                emojiEl.className = `emoji ${className}`;
+                emojiEl.textContent = emoji;
+                emojiEl.style.left = `calc(50% + ${xOffset}px)`;
+                emojiEl.style.color = className === 'kiss' ? '#ff2d75' : 
+                                    className === 'sad' ? '#66b3ff' : 
+                                    '#66ff66';
+                emojiDisplay.appendChild(emojiEl);
+                
+                // Create sparkles
+                createSparkles(
+                    heartCanvas.width/2 + xOffset,
+                    heartCanvas.height/2 - 50,
+                    10
+                );
+                
+                setTimeout(() => {
+                    if (emojiEl.parentNode) {
+                        emojiEl.parentNode.removeChild(emojiEl);
+                    }
+                }, 3000);
+            }
+            
+            // Start the romantic animation sequence
+            function startAnimation() {
+                if (animationPhase !== 0) return;
+                
+                animationPhase = 1;
+                animationTime = 0;
+                heartsMoving = true;
+                
+                // Phase 1: Kisses
+                setTimeout(() => {
+                    showEmoji('💋', 'kiss', -heartDistance/2);
+                    
+                    // Change heart colors to passionate red
+                    heart1Color = {h: 350, s: 100, l: 70};
+                    heart2Color = {h: 340, s: 100, l: 70};
+                    
+                    setTimeout(() => {
+                        showEmoji('💋', 'kiss', heartDistance/2);
+                        
+                        // Create floating hearts
+                        createFloatingHearts(5);
+                        
+                        setTimeout(() => {
+                            animationPhase = 2;
+                        }, 2000);
+                    }, 800);
+                }, 1000);
+                
+                // Phase 2: Sadness
+                setTimeout(() => {
+                    showEmoji('😢', 'sad', -heartDistance/2);
+                    showEmoji('😔', 'sad', heartDistance/2);
+                    
+                    // Change heart colors to blue
+                    heart1Color = {h: 200, s: 100, l: 70};
+                    heart2Color = {h: 220, s: 100, l: 70};
+                    
+                    // Make hearts pulse slowly
+                    magicalLineWidth = 2;
+                    
+                    setTimeout(() => {
+                        animationPhase = 3;
+                        magicalLineWidth = 4;
+                    }, 3000);
+                }, 5000);
+                
+                // Phase 3: Hug
+                setTimeout(() => {
+                    showEmoji('🤗', 'hug', 0);
+                    
+                    // Return to romantic colors
+                    heart1Color = {h: 330, s: 100, l: 70};
+                    heart2Color = {h: 280, s: 100, l: 70};
+                    
+                    // Hearts move together
+                    const originalDistance = heartDistance;
+                    let hugTime = 0;
+                    
+                    const hugInterval = setInterval(() => {
+                        hugTime += 0.03;
+                        heartDistance = originalDistance * (1 - Math.min(hugTime, 0.8));
+                        
+                        if (hugTime >= 0.8) {
+                            clearInterval(hugInterval);
+                            
+                            // Celebration
+                            for(let i = 0; i < 30; i++) {
+                                setTimeout(() => {
+                                    createFloatingHearts(2);
+                                }, i * 100);
+                            }
+                            
+                            // Keep hearts together
+                            setTimeout(() => {
+                                heartsMoving = false;
+                                animationPhase = 0;
+                                heartDistance = originalDistance;
+                            }, 8000);
+                        }
+                    }, 50);
+                }, 9000);
+            }
+            
+            // Main animation loop
+            function animateHearts() {
+                ctx.clearRect(0, 0, heartCanvas.width, heartCanvas.height);
+                
+                const centerX = heartCanvas.width / 2;
+                const centerY = heartCanvas.height / 2;
+                
+                // Calculate heart positions with floating motion
+                let heart1X, heart2X;
+                let heartY = centerY;
+                
+                if (heartsMoving && animationPhase === 3) {
+                    // Hug phase - hearts move together
+                    heart1X = centerX - heartDistance;
+                    heart2X = centerX + heartDistance;
+                } else {
+                    // Floating motion
+                    const floatY = Math.sin(t * 1.5) * 20;
+                    const floatX1 = Math.sin(t) * 15;
+                    const floatX2 = Math.sin(t + Math.PI) * 15;
+                    
+                    heart1X = centerX - heartDistance + floatX1;
+                    heart2X = centerX + heartDistance + floatX2;
+                    heartY = centerY + floatY;
+                }
+                
+                // Calculate heart size with pulse
+                let pulse = 1;
+                if (animationPhase === 1) {
+                    pulse = 1 + Math.sin(t * 8) * 0.15;
+                } else if (animationPhase === 2) {
+                    pulse = 1 + Math.sin(t * 2) * 0.08;
+                } else {
+                    pulse = 1 + Math.sin(t * 3) * 0.1;
+                }
+                
+                // Draw hearts
+                const heartSize = 18 * pulse;
+                const heartRotation1 = Math.sin(t) * 0.15;
+                const heartRotation2 = Math.sin(t + 1) * 0.15;
+                
+                drawHeart(heart1X, heartY, heartSize, heart1Color, true, heartRotation1);
+                drawHeart(heart2X, heartY, heartSize, heart2Color, true, heartRotation2);
+                
+                // Draw magical connecting line
+                if (magicalLineActive) {
+                    // Create magical gradient
+                    const lineGradient = ctx.createLinearGradient(heart1X, heartY, heart2X, heartY);
+                    lineGradient.addColorStop(0, `hsla(${heart1Color.h}, ${heart1Color.s}%, ${heart1Color.l}%, 0.9)`);
+                    lineGradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.95)');
+                    lineGradient.addColorStop(1, `hsla(${heart2Color.h}, ${heart2Color.s}%, ${heart2Color.l}%, 0.9)`);
+                    
+                    // Draw curved line
+                    ctx.beginPath();
+                    ctx.moveTo(heart1X, heartY);
+                    
+                    const curveHeight = 60 + Math.sin(t * 4) * 20;
+                    const cp1x = (heart1X + heart2X) / 2;
+                    const cp1y = heartY - curveHeight;
+                    
+                    ctx.quadraticCurveTo(cp1x, cp1y, heart2X, heartY);
+                    
+                    ctx.strokeStyle = lineGradient;
+                    ctx.lineWidth = magicalLineWidth;
+                    ctx.lineCap = 'round';
+                    ctx.shadowBlur = 40;
+                    ctx.shadowColor = `hsla(${(t * 50) % 360}, 100%, 70%, 0.7)`;
+                    ctx.stroke();
+                    
+                    // Add floating particles along the line
+                    if (Math.random() > 0.8) {
+                        const progress = Math.random();
+                        const x = heart1X + (heart2X - heart1X) * progress;
+                        const y = heartY - curveHeight * (4 * progress * (1 - progress));
+                        
+                        ctx.beginPath();
+                        ctx.arc(x, y, 2, 0, Math.PI * 2);
+                        ctx.fillStyle = 'white';
+                        ctx.shadowBlur = 20;
+                        ctx.shadowColor = 'white';
+                        ctx.fill();
+                    }
+                }
+                
+                t += 0.016; // ~60fps
+                requestAnimationFrame(animateHearts);
+            }
+            
+            // Background animation
+            function animateBackground() {
+                // Clear with fade effect
+                bgCtx.fillStyle = 'rgba(10, 0, 20, 0.05)';
+                bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+                
+                // Update and draw particles
+                bgParticles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                
+                requestAnimationFrame(animateBackground);
+            }
+            
+            // Event Listeners
+            startBtn.addEventListener('click', function() {
+                startAnimation();
+                createFloatingHearts(5);
+                this.disabled = true;
+                setTimeout(() => {
+                    this.disabled = false;
+                }, 15000);
+            });
+            
+            replayBtn.addEventListener('click', function() {
+                startAnimation();
+                createFloatingHearts(5);
+            });
+            
+            heartsBtn.addEventListener('click', function() {
+                createFloatingHearts(10);
+                createSparkles(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight,
+                    15
+                );
+            });
+            
+            // Click to create hearts anywhere
+            document.addEventListener('click', function(e) {
+                if (e.target.tagName === 'BUTTON') return;
+                
+                createSparkles(e.clientX, e.clientY, 8);
+                
+                const heart = document.createElement('div');
+                heart.style.position = 'fixed';
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                heart.style.fontSize = '2rem';
+                heart.style.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                heart.style.opacity = '0.9';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '100';
+                heart.innerHTML = '❤️';
+                heart.style.transform = 'translate(-50%, -50%) scale(0)';
+                document.body.appendChild(heart);
+                
+                // Animate heart
+                heart.animate([
+                    { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                    { transform: 'translate(-50%, -50%) scale(1.5)', opacity: 0.7 },
+                    { transform: 'translate(-50%, -150%) scale(0.5)', opacity: 0 }
+                ], {
+                    duration: 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        document.body.removeChild(heart);
+                    }
+                }, 2000);
+            });
+            
+            // Touch events for mobile
+            document.addEventListener('touchstart', function(e) {
+                const touch = e.touches[0];
+                createSparkles(touch.clientX, touch.clientY, 5);
+            });
+            
+            // Initialize
+            animateHearts();
+            animateBackground();
+            createFloatingHearts(8);
+            
+            // Auto-start after loading
+            setTimeout(() => {
+                startAnimation();
+            }, 2000);
+            
+            // Periodic floating hearts
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    createFloatingHearts(3);
+                }
+            }, 8000);
+        }
+    </script>
+</body>
+</html>
